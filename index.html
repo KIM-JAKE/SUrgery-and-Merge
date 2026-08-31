@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=layout-820-2" />
+    <link rel="stylesheet" href="styles.css?v=egox-960" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -64,12 +64,12 @@
           <div class="feature-copy">
             <p>FCIL couples two failure modes: non-IID clients create <strong>spatial interference</strong> inside each communication round, while sequential tasks create <strong>temporal interference</strong> over the learning history. Treating them independently leaves residual interference on the other axis.</p>
             <p>In the shared parameter space, both client and task updates act as adaptation vectors. Aligned components can repeat the same update; opposing components can erase useful knowledge. SUM therefore regulates their geometry at the point where those vectors actually meet: server aggregation.</p>
-            <div class="feature-callout">Aggregation is not a passive average—it is the control point for what the global model retains.</div>
           </div>
           <figure class="figure-frame feature-figure">
             <img src="assets/directional-interactions.png" alt="Adaptation vectors and examples of redundant and destructive directional interactions." loading="lazy" />
           </figure>
         </div>
+        <div class="feature-callout full-width-callout">Aggregation is not a passive average—it is the control point for what the global model retains.</div>
       </section>
 
       <section class="paper-section page-width" id="method" aria-labelledby="method-title">
@@ -195,10 +195,10 @@
             <div class="feature-copy">
             <p>Across FCIL baselines, each task begins with a pronounced V-shaped drop before the model recovers over the five communication rounds. Their task-end accuracy also declines as more tasks arrive, revealing accumulated catastrophic forgetting.</p>
             <p>SUM shows a much shallower within-task V-shape and maintains a nearly flat task-end envelope. Spatial surgery stabilizes adaptation inside each task, while temporal surgery preserves what earlier tasks contributed.</p>
-            <div class="feature-callout">The curve separates two effects: faster recovery within tasks and stronger retention across tasks.</div>
             </div>
             <figure class="figure-frame learning feature-figure"><img src="assets/learning-curve.png" alt="Learning progression plot comparing SUM with FCIL baselines." loading="lazy" /></figure>
           </div>
+          <div class="feature-callout full-width-callout">The curve separates two effects: faster recovery within tasks and stronger retention across tasks.</div>
         </div>
       </section>
 
