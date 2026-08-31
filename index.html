@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#202840" />
+    <title>SUM — Surgery & Merge for Federated Class-Incremental Learning</title>
+    <meta name="description" content="SUM unifies spatial client drift and temporal task forgetting through server-side geometric surgery on adaptation vectors." />
+    <meta property="og:title" content="SUM — Unified Geometric Surgery" />
+    <meta property="og:description" content="One server-side geometry for spatial client drift and temporal task forgetting in federated class-incremental learning." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/sum-pipeline.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="nav shell" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="SUM home">
+          <img src="assets/snu-logo.png" alt="Seoul National University" />
+          <img class="aidas" src="assets/aidas-logo.png" alt="AIDAS Lab" />
+        </a>
+        <div class="nav-links">
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#resources">Resources</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero shell" id="top">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span>ECCV 2026</span> Malmö, Sweden</p>
+          <h1><em>SUM</em>: Unified Geometric Surgery on Spatio-Temporal Adaptation Vectors for Federated Class-Incremental Learning</h1>
+          <p class="authors"><a href="https://github.com/KIM-JAKE">Jaeik Kim</a><sup>1</sup> <span>·</span> Jaeyoung Do<sup>1,2</sup></p>
+          <p class="affiliations"><sup>1</sup>IPAI, Seoul National University &nbsp;·&nbsp; <sup>2</sup>ECE, Seoul National University</p>
+          <p class="dek">Federated continual learning breaks along two coupled axes: clients drift apart, then tasks overwrite one another. <strong>SUM regulates both with the same server-side geometric operation.</strong></p>
+          <div class="actions">
+            <a class="button primary" href="https://arxiv.org/abs/2607.19384">Read the paper <span aria-hidden="true">↗</span></a>
+            <a class="button" href="https://github.com/KIM-JAKE/SUrgery-and-Merge/raw/main/poster/ECCV2026_SUM_poster.pptx">Download poster</a>
+            <a class="text-link" href="https://github.com/KIM-JAKE/SUrgery-and-Merge">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <figure class="hero-figure reveal" aria-labelledby="hero-caption">
+          <div class="figure-glow"></div>
+          <img src="assets/sum-pipeline.png" alt="The SUM pipeline performs spatial surgery across client updates, temporal surgery across tasks, and builds compact inference-ready modules." />
+          <figcaption id="hero-caption">Surgery where updates meet: at server aggregation.</figcaption>
+        </figure>
+
+        <div class="signal-row reveal" aria-label="Key results">
+          <div><strong>18 / 18</strong><span>best vision settings</span></div>
+          <div><strong>up to 22%</strong><span>gain over prior FCIL methods</span></div>
+          <div><strong>0 extra</strong><span>client compute, communication, or memory</span></div>
+        </div>
+      </section>
+
+      <section class="section problem" aria-labelledby="problem-title">
+        <div class="shell split">
+          <div class="section-copy reveal">
+            <p class="section-number">01 · The problem</p>
+            <h2 id="problem-title">Model updates have direction—and their interactions decide what survives.</h2>
+            <p>Aligned components can repeat the same update. Opposing components can erase useful knowledge. In FCIL, these interactions occur both <strong>across clients</strong> and <strong>across tasks</strong>.</p>
+            <p class="accent-copy">Handling only one axis leaves the other source of catastrophic forgetting untouched.</p>
+          </div>
+          <figure class="paper-figure reveal">
+            <img src="assets/directional-interactions.png" alt="Adaptation vectors and examples of redundant and destructive directional interactions." loading="lazy" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="section method" id="method" aria-labelledby="method-title">
+        <div class="shell">
+          <div class="section-heading reveal">
+            <div>
+              <p class="section-number">02 · The method</p>
+              <h2 id="method-title">One surgery principle, applied twice.</h2>
+            </div>
+            <p>Explore the pipeline. The figure automatically moves from client-level interference to task-level interference and compact deployment.</p>
+          </div>
+
+          <div class="method-explorer reveal" data-mode="spatial">
+            <div class="method-tabs" role="tablist" aria-label="SUM stages">
+              <button class="method-tab active" type="button" role="tab" aria-selected="true" data-mode="spatial">
+                <span>1</span><strong>Spatial SUM</strong><small>Surgery across clients</small>
+              </button>
+              <button class="method-tab" type="button" role="tab" aria-selected="false" data-mode="temporal">
+                <span>2</span><strong>Temporal SUM</strong><small>Causal surgery across tasks</small>
+              </button>
+              <button class="method-tab" type="button" role="tab" aria-selected="false" data-mode="inference">
+                <span>3</span><strong>Inference-ready</strong><small>Sparse shared direction</small>
+              </button>
+            </div>
+            <div class="method-canvas">
+              <img src="assets/sum-pipeline.png" alt="Full Surgery and Merge pipeline." loading="lazy" />
+            </div>
+            <div class="method-notes" aria-live="polite">
+              <article data-panel="spatial">
+                <strong>Trim, project, merge.</strong>
+                <p>Suppress extreme coordinates, remove redundant or destructive client-coupled components, then aggregate the refined residuals.</p>
+              </article>
+              <article data-panel="temporal" hidden>
+                <strong>Re-anchor, then operate causally.</strong>
+                <p>Express every accumulated task vector from the same pretrained base and project the current task only against its refined history.</p>
+              </article>
+              <article data-panel="inference" hidden>
+                <strong>Store structure, not full models.</strong>
+                <p>Elect a sparse unified direction from sign consensus, then recover each task with a lightweight mask and scalar.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section results" id="results" aria-labelledby="results-title">
+        <div class="shell">
+          <div class="section-heading reveal">
+            <div>
+              <p class="section-number">03 · The evidence</p>
+              <h2 id="results-title">Better adaptation without the usual forgetting slope.</h2>
+            </div>
+            <p>SUM leads across vision and language benchmarks, remains effective across backbones, and scales with more clients and larger models.</p>
+          </div>
+
+          <div class="results-grid">
+            <figure class="result-card wide reveal">
+              <div class="card-copy"><span>Learning progression</span><strong>A shallow V-shape within tasks—and no progressive decline across tasks.</strong></div>
+              <img src="assets/learning-curve.png" alt="Learning progression plot comparing SUM with federated continual learning baselines." loading="lazy" />
+            </figure>
+            <figure class="result-card reveal">
+              <div class="card-copy"><span>Ablation</span><strong>Both spatial and temporal surgery are essential.</strong></div>
+              <img src="assets/ablation-scalability.png" alt="Ablation and scalability plots for SUM." loading="lazy" />
+            </figure>
+          </div>
+
+          <blockquote class="takeaway reveal">SUM turns model aggregation from a passive average into an explicit control point for continual federated learning.</blockquote>
+        </div>
+      </section>
+
+      <section class="section resources" id="resources" aria-labelledby="resources-title">
+        <div class="shell resource-panel reveal">
+          <div>
+            <p class="section-number">04 · Explore</p>
+            <h2 id="resources-title">The full method, experiments, and ablations are in the paper.</h2>
+            <p>Start with Figure 2 for the complete pipeline, then follow the learning progression and component ablations.</p>
+          </div>
+          <div class="resource-actions">
+            <a class="resource-link" href="https://arxiv.org/pdf/2607.19384"><span>Paper</span><strong>PDF ↗</strong></a>
+            <a class="resource-link" href="https://github.com/KIM-JAKE/SUrgery-and-Merge/raw/main/poster/ECCV2026_SUM_poster.pptx"><span>Poster</span><strong>PPTX ↓</strong></a>
+            <button class="resource-link copy-citation" type="button" data-copy="@article{kim2026sum, title={SUM: Unified Geometric Surgery on Spatio-Temporal Adaptation Vectors for Federated Class-Incremental Learning}, author={Kim, Jaeik and Do, Jaeyoung}, journal={arXiv preprint arXiv:2607.19384}, year={2026}}"><span>Citation</span><strong>Copy BibTeX</strong></button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-inner">
+        <div class="footer-brand"><img src="assets/aidas-logo.png" alt="AIDAS Lab" /><span>Seoul National University</span></div>
+        <p>ECCV 2026 · Malmö</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
