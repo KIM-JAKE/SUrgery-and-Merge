@@ -59,7 +59,7 @@ h1 em { color: var(--blue); font-family: Newsreader, Georgia, serif; font-size: 
 .section-header > span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: white; background: var(--blue); font-weight: 800; }
 .section-header p { margin: 0 0 6px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .section-header h2 { font-size: 25px; text-align: left; white-space: nowrap; }
-.section-intro { max-width: 900px; margin: 24px 0 32px 74px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.section-intro { max-width: 900px; margin: 24px 0 32px; color: var(--muted); font-size: 16px; line-height: 1.6; }
 .figure-frame { margin: 0; padding: 24px; background: white; border: 1px solid var(--line); }
 .figure-frame img { width: 100%; }
 
