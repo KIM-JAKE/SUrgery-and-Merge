@@ -8,8 +8,7 @@
   --line: #d6deea;
   --paper: #f6f8fb;
   --white: #fff;
-  --page: 960px;
-  --wide-page: 1152px;
+  --page: 820px;
 }
 
 * { box-sizing: border-box; }
@@ -21,10 +20,9 @@ button { font: inherit; }
 .skip-link { position: fixed; z-index: 20; top: -80px; left: 20px; padding: 10px 16px; color: white; background: var(--navy); }
 .skip-link:focus { top: 20px; }
 .page-width { width: min(var(--page), calc(100% - 48px)); margin-inline: auto; }
-.page-narrow { width: min(768px, calc(100% - 48px)); margin-inline: auto; }
-#method, #results, #ablation { width: min(var(--wide-page), calc(100% - 48px)); }
+.page-narrow { width: min(var(--page), calc(100% - 48px)); margin-inline: auto; }
 
-.hero { width: min(var(--wide-page), calc(100% - 48px)); padding: 48px 0; text-align: center; }
+.hero { width: min(var(--page), calc(100% - 48px)); padding: 48px 0; text-align: center; }
 .identity-row { min-height: 54px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
 .lab-marks { display: flex; align-items: center; gap: 12px; }
 .lab-marks img:first-child { width: 38px; height: 40px; object-fit: contain; }
@@ -32,7 +30,7 @@ button { font: inherit; }
 .identity-row > p { margin: 0; color: var(--blue); font-size: 14px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
 .identity-row > p span { display: inline-block; margin-right: 12px; padding: 8px 13px; border-radius: 999px; color: white; background: var(--navy); }
 h1, h2, h3, p { overflow-wrap: break-word; }
-h1 { max-width: var(--wide-page); margin: 0 auto; font-size: clamp(28px, 2.55vw, 36px); line-height: 1.18; letter-spacing: -.035em; font-weight: 800; }
+h1 { max-width: var(--page); margin: 0 auto; font-size: clamp(28px, 2.3vw, 32px); line-height: 1.18; letter-spacing: -.035em; font-weight: 800; }
 h1 em { color: var(--blue); font-family: Newsreader, Georgia, serif; font-size: 1.08em; font-weight: 600; }
 .authors { margin: 26px 0 6px; font-size: 20px; font-weight: 700; }
 .authors a { text-underline-offset: 4px; }
