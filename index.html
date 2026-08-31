@@ -38,8 +38,7 @@
 
         <div class="publication-links" aria-label="Publication links">
           <a href="https://arxiv.org/pdf/2607.19384" target="_blank" rel="noreferrer">Paper <span>↗</span></a>
-          <a href="https://arxiv.org/abs/2607.19384" target="_blank" rel="noreferrer">arXiv <span>↗</span></a>
-          <a href="https://github.com/KIM-JAKE/SUrgery-and-Merge" target="_blank" rel="noreferrer">Repository <span>↗</span></a>
+          <a href="https://github.com/KIM-JAKE/SUrgery-and-Merge" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
         </div>
 
         <p class="tagline">Federated continual learning breaks along two coupled axes: clients drift apart, then tasks overwrite one another. <strong>SUM regulates both at server aggregation with one geometric principle.</strong></p>
@@ -47,7 +46,7 @@
 
       <section class="paper-section page-narrow" aria-labelledby="abstract-title">
         <h2 id="abstract-title">Abstract</h2>
-        <p class="abstract">Federated class-incremental learning must adapt to non-IID clients while preserving knowledge across sequential tasks. We formulate both client drift and task forgetting as directional interactions between adaptation vectors. SUM applies the same projection-based surgery spatially across clients and temporally across task history, then constructs compact task modules from a sparse unified direction. The entire procedure runs on the server without additional client computation, communication, replay, or exemplar memory.</p>
+        <p class="abstract">Real-world intelligent systems often require both distributed collaboration across data-isolated clients and continual adaptation to evolving tasks. This setting naturally gives rise to Federated Class-Incremental Learning (FCIL), which combines Federated Learning (FL) and Continual Learning (CL). However, their combination introduces two coupled sources of interference: spatial interference from heterogeneous clients and temporal interference from sequential tasks, jointly leading to Spatial–Temporal Catastrophic Forgetting (ST-CF). Existing approaches typically address spatial and temporal interference with separate mechanisms, often incurring additional client-side computation or communication, while leaving directional interactions among updates during aggregation unregulated. In this paper, we reinterpret FCIL as a unified multi-task learning problem, where both client and task updates are represented as adaptation vectors in a shared parameter space. Based on this view, we propose Surgery &amp; Merge (Sum), a purely server-side framework that performs geometric surgery on adaptation vectors during aggregation. Spatial Sum mitigates client-level interference within each round, while causal online temporal Sum removes cross-task interference over time without additional client-side computation, communication, or memory beyond standard federated training. Empirically, Sum achieves up to 22% improvement over prior FCIL methods across diverse vision and language benchmarks while remaining robust to unreliable clients and maintaining computational efficiency.</p>
 
         <div class="highlights" aria-label="Paper highlights">
           <div><strong>18 / 18</strong><span>best vision settings</span></div>
@@ -57,14 +56,20 @@
       </section>
 
       <section class="paper-section page-width" id="problem" aria-labelledby="problem-title">
-        <header class="section-header">
-          <span>01</span>
-          <div><p>Motivation</p><h2 id="problem-title">Directional interactions decide what survives aggregation.</h2></div>
-        </header>
-        <p class="section-intro">Aligned components can create redundant updates; opposing components can destroy useful knowledge. In FCIL, these interactions happen both across clients and across tasks—so regulating only one axis leaves the other source of forgetting untouched.</p>
-        <figure class="figure-frame">
-          <img src="assets/directional-interactions.png" alt="Adaptation vectors and examples of redundant and destructive directional interactions." loading="lazy" />
-        </figure>
+        <div class="split-feature motivation-layout">
+          <div class="feature-copy">
+            <header class="section-header">
+              <span>01</span>
+              <div><p>Motivation</p><h2 id="problem-title">Directional interactions decide what survives aggregation.</h2></div>
+            </header>
+            <p>FCIL couples two failure modes: non-IID clients create <strong>spatial interference</strong> inside each communication round, while sequential tasks create <strong>temporal interference</strong> over the learning history. Treating them independently leaves residual interference on the other axis.</p>
+            <p>In the shared parameter space, both client and task updates act as adaptation vectors. Aligned components can repeat the same update; opposing components can erase useful knowledge. SUM therefore regulates their geometry at the point where those vectors actually meet: server aggregation.</p>
+            <div class="feature-callout">Aggregation is not a passive average—it is the control point for what the global model retains.</div>
+          </div>
+          <figure class="figure-frame feature-figure">
+            <img src="assets/directional-interactions.png" alt="Adaptation vectors and examples of redundant and destructive directional interactions." loading="lazy" />
+          </figure>
+        </div>
       </section>
 
       <section class="paper-section page-width" id="method" aria-labelledby="method-title">
@@ -72,6 +77,7 @@
           <span>02</span>
           <div><p>Method</p><h2 id="method-title">One surgery principle, applied across space and time.</h2></div>
         </header>
+        <p class="section-intro">SUM keeps standard client training and parameter communication intact. The server first refines concurrent client updates within each round, then causally refines each completed task against the accumulated task history and stores a compact inference module.</p>
 
         <div class="method-viewer" data-mode="spatial">
           <div class="method-figure-wrap">
@@ -79,16 +85,34 @@
             <div class="module-highlight" aria-hidden="true"><span>Spatial SUM</span></div>
           </div>
 
-          <div class="round-visualizer" aria-label="Animated training lifecycle">
-            <div class="round-heading"><span>Task <i>t</i></span><strong id="phase-label">Communication round 1 / 5</strong></div>
-            <div class="round-track">
-              <div class="round-step active" data-round="1"><b>1</b><small>Round</small></div>
-              <div class="round-step" data-round="2"><b>2</b><small>Round</small></div>
-              <div class="round-step" data-round="3"><b>3</b><small>Round</small></div>
-              <div class="round-step" data-round="4"><b>4</b><small>Round</small></div>
-              <div class="round-step" data-round="5"><b>5</b><small>Round</small></div>
-              <div class="round-step boundary" data-round="task"><b>Σ<sub>T</sub></b><small>Task surgery</small></div>
-              <div class="round-step ready" data-round="ready"><b>✓</b><small>Ready</small></div>
+          <div class="round-visualizer" aria-label="Animated two-task training lifecycle">
+            <div class="round-heading"><span>Two-task lifecycle</span><strong id="phase-label">Task 1 · communication round 1 / 5</strong></div>
+            <div class="task-journey">
+              <div class="task-lane active-lane" data-task="1">
+                <div class="task-label"><b>Task 1</b><small>Spatial SUM every round</small></div>
+                <div class="task-track">
+                  <div class="journey-step active" data-step="t1-r1"><b>1</b><small>R1</small></div>
+                  <div class="journey-step" data-step="t1-r2"><b>2</b><small>R2</small></div>
+                  <div class="journey-step" data-step="t1-r3"><b>3</b><small>R3</small></div>
+                  <div class="journey-step" data-step="t1-r4"><b>4</b><small>R4</small></div>
+                  <div class="journey-step" data-step="t1-r5"><b>5</b><small>R5</small></div>
+                  <div class="journey-step boundary" data-step="t1-s"><b>Σ</b><small>Surgery</small></div>
+                </div>
+              </div>
+              <div class="journey-arrow" aria-hidden="true">→</div>
+              <div class="task-lane" data-task="2">
+                <div class="task-label"><b>Task 2</b><small>Spatial SUM every round</small></div>
+                <div class="task-track">
+                  <div class="journey-step" data-step="t2-r1"><b>1</b><small>R1</small></div>
+                  <div class="journey-step" data-step="t2-r2"><b>2</b><small>R2</small></div>
+                  <div class="journey-step" data-step="t2-r3"><b>3</b><small>R3</small></div>
+                  <div class="journey-step" data-step="t2-r4"><b>4</b><small>R4</small></div>
+                  <div class="journey-step" data-step="t2-r5"><b>5</b><small>R5</small></div>
+                  <div class="journey-step boundary" data-step="t2-s"><b>Σ</b><small>Surgery</small></div>
+                </div>
+              </div>
+              <div class="journey-arrow" aria-hidden="true">→</div>
+              <div class="ready-card journey-step" data-step="ready"><b>✓</b><span>Inference<br />ready</span></div>
             </div>
           </div>
 
@@ -162,10 +186,15 @@
           </div>
         </div>
 
-        <div class="result-figure-block">
-          <h3>Learning progression</h3>
-          <p>A shallow V-shape within tasks indicates fast adaptation; the absence of a progressive decline across tasks indicates reduced forgetting.</p>
-          <figure class="figure-frame learning"><img src="assets/learning-curve.png" alt="Learning progression plot comparing SUM with FCIL baselines." loading="lazy" /></figure>
+        <div class="result-figure-block split-feature learning-layout">
+          <div class="feature-copy">
+            <p class="eyebrow">Learning dynamics</p>
+            <h3>Fast adaptation without progressive forgetting.</h3>
+            <p>Across FCIL baselines, each task begins with a pronounced V-shaped drop before the model recovers over the five communication rounds. Their task-end accuracy also declines as more tasks arrive, revealing accumulated catastrophic forgetting.</p>
+            <p>SUM shows a much shallower within-task V-shape and maintains a nearly flat task-end envelope. Spatial surgery stabilizes adaptation inside each task, while temporal surgery preserves what earlier tasks contributed.</p>
+            <div class="feature-callout">The curve separates two effects: faster recovery within tasks and stronger retention across tasks.</div>
+          </div>
+          <figure class="figure-frame learning feature-figure"><img src="assets/learning-curve.png" alt="Learning progression plot comparing SUM with FCIL baselines." loading="lazy" /></figure>
         </div>
       </section>
 
@@ -174,6 +203,7 @@
           <span>04</span>
           <div><p>Analysis</p><h2 id="ablation-title">Every stage contributes—and SUM scales smoothly.</h2></div>
         </header>
+        <p class="section-intro analysis-intro">Removing spatial surgery produces the largest drop, but every component contributes to the final result. The ablation isolates trimming, spatial and temporal refinement, sparsification, sign election, and mask-based modularization under the same CIFAR-100 setting.</p>
 
         <div class="table-block ablation-table-block">
           <div class="table-title"><h3>Component ablation</h3><p>CIFAR-100, β = 0.05</p></div>
@@ -195,7 +225,7 @@
 
         <div class="result-figure-block">
           <h3>Surgery target &amp; scalability</h3>
-          <p>Bidirectional surgery outperforms one-sided variants, while performance remains robust as the client count and ViT size increase.</p>
+          <p>Bidirectional surgery is consistently stronger than removing only positive or only negative interactions: redundant and destructive components must be handled together. The gain also survives deployment-scale changes. As the number of clients grows, SUM remains near or above Joint while EWC degrades and LoRM plateaus; as ViT size increases from Tiny to Large, SUM continues to scale and stays ahead of the centralized reference. These trends indicate that the improvement is not tied to one client count or one backbone capacity.</p>
           <figure class="figure-frame ablation-figure"><img src="assets/ablation-scalability.png" alt="Surgery target, client scalability, and model scalability analyses." loading="lazy" /></figure>
         </div>
       </section>

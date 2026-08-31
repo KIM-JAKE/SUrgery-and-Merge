@@ -1,7 +1,8 @@
 const viewer = document.querySelector('.method-viewer');
 const tabs = [...document.querySelectorAll('.module-tab')];
 const panels = [...document.querySelectorAll('[data-panel]')];
-const trackerSteps = [...document.querySelectorAll('.round-step')];
+const trackerSteps = [...document.querySelectorAll('.journey-step')];
+const taskLanes = [...document.querySelectorAll('.task-lane')];
 const phaseLabel = document.querySelector('#phase-label');
 const highlightLabel = document.querySelector('.module-highlight span');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,13 +14,19 @@ const moduleLabels = {
 };
 
 const lifecycle = [
-  { mode: 'spatial', key: '1', label: 'Communication round 1 / 5' },
-  { mode: 'spatial', key: '2', label: 'Communication round 2 / 5' },
-  { mode: 'spatial', key: '3', label: 'Communication round 3 / 5' },
-  { mode: 'spatial', key: '4', label: 'Communication round 4 / 5' },
-  { mode: 'spatial', key: '5', label: 'Communication round 5 / 5' },
-  { mode: 'temporal', key: 'task', label: 'Task boundary · Temporal surgery' },
-  { mode: 'inference', key: 'ready', label: 'Task module ready for inference' },
+  { mode: 'spatial', key: 't1-r1', task: '1', label: 'Task 1 · communication round 1 / 5' },
+  { mode: 'spatial', key: 't1-r2', task: '1', label: 'Task 1 · communication round 2 / 5' },
+  { mode: 'spatial', key: 't1-r3', task: '1', label: 'Task 1 · communication round 3 / 5' },
+  { mode: 'spatial', key: 't1-r4', task: '1', label: 'Task 1 · communication round 4 / 5' },
+  { mode: 'spatial', key: 't1-r5', task: '1', label: 'Task 1 · communication round 5 / 5' },
+  { mode: 'temporal', key: 't1-s', task: '1', label: 'Task 1 boundary · temporal surgery' },
+  { mode: 'spatial', key: 't2-r1', task: '2', label: 'Task 2 · communication round 1 / 5' },
+  { mode: 'spatial', key: 't2-r2', task: '2', label: 'Task 2 · communication round 2 / 5' },
+  { mode: 'spatial', key: 't2-r3', task: '2', label: 'Task 2 · communication round 3 / 5' },
+  { mode: 'spatial', key: 't2-r4', task: '2', label: 'Task 2 · communication round 4 / 5' },
+  { mode: 'spatial', key: 't2-r5', task: '2', label: 'Task 2 · communication round 5 / 5' },
+  { mode: 'temporal', key: 't2-s', task: '2', label: 'Task 2 boundary · temporal surgery' },
+  { mode: 'inference', key: 'ready', task: null, label: 'Both task modules are inference-ready' },
 ];
 
 let lifecycleIndex = 0;
@@ -42,8 +49,13 @@ function renderLifecycle(index) {
   phaseLabel.textContent = phase.label;
   setModule(phase.mode);
   trackerSteps.forEach((step, stepIndex) => {
-    step.classList.toggle('active', step.dataset.round === phase.key);
+    step.classList.toggle('active', step.dataset.step === phase.key);
     step.classList.toggle('done', stepIndex < index);
+  });
+  taskLanes.forEach((lane) => {
+    const taskNumber = lane.dataset.task;
+    lane.classList.toggle('active-lane', phase.task === taskNumber);
+    lane.classList.toggle('complete-lane', taskNumber === '1' ? index > 5 : index > 11);
   });
 }
 
@@ -53,13 +65,13 @@ function startLifecycle() {
   interval = window.setInterval(() => {
     lifecycleIndex = (lifecycleIndex + 1) % lifecycle.length;
     renderLifecycle(lifecycleIndex);
-  }, 1150);
+  }, 1000);
 }
 
 function selectManually(mode) {
   window.clearInterval(interval);
   window.clearTimeout(resumeTimeout);
-  lifecycleIndex = mode === 'spatial' ? 0 : mode === 'temporal' ? 5 : 6;
+  lifecycleIndex = mode === 'spatial' ? 0 : mode === 'temporal' ? 5 : 12;
   renderLifecycle(lifecycleIndex);
   resumeTimeout = window.setTimeout(startLifecycle, 6500);
 }
