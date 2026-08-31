@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#202840" />
-    <title>SUM — Surgery & Merge for Federated Class-Incremental Learning</title>
+    <title>SUM — Surgery &amp; Merge for Federated Class-Incremental Learning</title>
     <meta name="description" content="SUM unifies spatial client drift and temporal task forgetting through server-side geometric surgery on adaptation vectors." />
     <meta property="og:title" content="SUM — Unified Geometric Surgery" />
     <meta property="og:description" content="One server-side geometry for spatial client drift and temporal task forgetting in federated class-incremental learning." />
@@ -15,157 +15,203 @@
     <link rel="icon" href="assets/snu-logo.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <nav class="nav shell" aria-label="Primary navigation">
-        <a class="brand" href="#top" aria-label="SUM home">
-          <img src="assets/snu-logo.png" alt="Seoul National University" />
-          <img class="aidas" src="assets/aidas-logo.png" alt="AIDAS Lab" />
-        </a>
-        <div class="nav-links">
-          <a href="#method">Method</a>
-          <a href="#results">Results</a>
-          <a href="#resources">Resources</a>
-        </div>
-      </nav>
-    </header>
-
     <main id="main">
-      <section class="hero shell" id="top">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span>ECCV 2026</span> Malmö, Sweden</p>
-          <h1><em>SUM</em>: Unified Geometric Surgery on Spatio-Temporal Adaptation Vectors for Federated Class-Incremental Learning</h1>
-          <p class="authors"><a href="https://github.com/KIM-JAKE">Jaeik Kim</a><sup>1</sup> <span>·</span> Jaeyoung Do<sup>1,2</sup></p>
-          <p class="affiliations"><sup>1</sup>IPAI, Seoul National University &nbsp;·&nbsp; <sup>2</sup>ECE, Seoul National University</p>
-          <p class="dek">Federated continual learning breaks along two coupled axes: clients drift apart, then tasks overwrite one another. <strong>SUM regulates both with the same server-side geometric operation.</strong></p>
-          <div class="actions">
-            <a class="button primary" href="https://arxiv.org/abs/2607.19384">Read the paper <span aria-hidden="true">↗</span></a>
-            <a class="button" href="https://github.com/KIM-JAKE/SUrgery-and-Merge/raw/main/poster/ECCV2026_SUM_poster.pptx">Download poster</a>
-            <a class="text-link" href="https://github.com/KIM-JAKE/SUrgery-and-Merge">GitHub <span aria-hidden="true">↗</span></a>
+      <section class="hero page-width" id="top">
+        <div class="identity-row">
+          <div class="lab-marks">
+            <img src="assets/snu-logo.png" alt="Seoul National University" />
+            <img src="assets/aidas-logo.png" alt="AIDAS Lab" />
           </div>
+          <p><span>ECCV 2026</span> Malmö, Sweden</p>
         </div>
 
-        <div class="signal-row reveal" aria-label="Key results">
+        <h1><em>SUM</em>: Unified Geometric Surgery on Spatio-Temporal<br />Adaptation Vectors for Federated Class-Incremental Learning</h1>
+
+        <p class="authors"><a href="https://github.com/KIM-JAKE">Jaeik Kim</a><sup>1</sup> <span>·</span> Jaeyoung Do<sup>1,2</sup></p>
+        <p class="affiliations"><sup>1</sup>IPAI, Seoul National University &nbsp;·&nbsp; <sup>2</sup>ECE, Seoul National University</p>
+
+        <div class="publication-links" aria-label="Publication links">
+          <a href="https://arxiv.org/pdf/2607.19384" target="_blank" rel="noreferrer">Paper <span>↗</span></a>
+          <a href="https://arxiv.org/abs/2607.19384" target="_blank" rel="noreferrer">arXiv <span>↗</span></a>
+          <a href="https://github.com/KIM-JAKE/SUrgery-and-Merge" target="_blank" rel="noreferrer">Repository <span>↗</span></a>
+        </div>
+
+        <p class="tagline">Federated continual learning breaks along two coupled axes: clients drift apart, then tasks overwrite one another. <strong>SUM regulates both at server aggregation with one geometric principle.</strong></p>
+      </section>
+
+      <section class="paper-section page-narrow" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+        <p class="abstract">Federated class-incremental learning must adapt to non-IID clients while preserving knowledge across sequential tasks. We formulate both client drift and task forgetting as directional interactions between adaptation vectors. SUM applies the same projection-based surgery spatially across clients and temporally across task history, then constructs compact task modules from a sparse unified direction. The entire procedure runs on the server without additional client computation, communication, replay, or exemplar memory.</p>
+
+        <div class="highlights" aria-label="Paper highlights">
           <div><strong>18 / 18</strong><span>best vision settings</span></div>
           <div><strong>up to 22%</strong><span>gain over prior FCIL methods</span></div>
-          <div><strong>0 extra</strong><span>client compute, communication, or memory</span></div>
+          <div><strong>server-only</strong><span>no extra client-side cost</span></div>
         </div>
       </section>
 
-      <section class="section problem" aria-labelledby="problem-title">
-        <div class="shell split">
-          <div class="section-copy reveal">
-            <p class="section-number">01 · The problem</p>
-            <h2 id="problem-title">Model updates have direction—and their interactions decide what survives.</h2>
-            <p>Aligned components can repeat the same update. Opposing components can erase useful knowledge. In FCIL, these interactions occur both <strong>across clients</strong> and <strong>across tasks</strong>.</p>
-            <p class="accent-copy">Handling only one axis leaves the other source of catastrophic forgetting untouched.</p>
+      <section class="paper-section page-width" id="problem" aria-labelledby="problem-title">
+        <header class="section-header">
+          <span>01</span>
+          <div><p>Motivation</p><h2 id="problem-title">Directional interactions decide what survives aggregation.</h2></div>
+        </header>
+        <p class="section-intro">Aligned components can create redundant updates; opposing components can destroy useful knowledge. In FCIL, these interactions happen both across clients and across tasks—so regulating only one axis leaves the other source of forgetting untouched.</p>
+        <figure class="figure-frame">
+          <img src="assets/directional-interactions.png" alt="Adaptation vectors and examples of redundant and destructive directional interactions." loading="lazy" />
+        </figure>
+      </section>
+
+      <section class="paper-section page-width" id="method" aria-labelledby="method-title">
+        <header class="section-header">
+          <span>02</span>
+          <div><p>Method</p><h2 id="method-title">One surgery principle, applied across space and time.</h2></div>
+        </header>
+
+        <div class="method-viewer" data-mode="spatial">
+          <div class="method-figure-wrap">
+            <img src="assets/sum-pipeline.png" alt="The full Surgery and Merge pipeline." loading="lazy" />
+            <div class="module-highlight" aria-hidden="true"><span>Spatial SUM</span></div>
           </div>
-          <figure class="paper-figure reveal">
-            <img src="assets/directional-interactions.png" alt="Adaptation vectors and examples of redundant and destructive directional interactions." loading="lazy" />
-          </figure>
+
+          <div class="round-visualizer" aria-label="Animated training lifecycle">
+            <div class="round-heading"><span>Task <i>t</i></span><strong id="phase-label">Communication round 1 / 5</strong></div>
+            <div class="round-track">
+              <div class="round-step active" data-round="1"><b>1</b><small>Round</small></div>
+              <div class="round-step" data-round="2"><b>2</b><small>Round</small></div>
+              <div class="round-step" data-round="3"><b>3</b><small>Round</small></div>
+              <div class="round-step" data-round="4"><b>4</b><small>Round</small></div>
+              <div class="round-step" data-round="5"><b>5</b><small>Round</small></div>
+              <div class="round-step boundary" data-round="task"><b>Σ<sub>T</sub></b><small>Task surgery</small></div>
+              <div class="round-step ready" data-round="ready"><b>✓</b><small>Ready</small></div>
+            </div>
+          </div>
+
+          <div class="module-selector" role="tablist" aria-label="SUM modules">
+            <button class="module-tab active" type="button" role="tab" aria-selected="true" data-mode="spatial"><span>1</span>Spatial SUM</button>
+            <button class="module-tab" type="button" role="tab" aria-selected="false" data-mode="temporal"><span>2</span>Temporal SUM</button>
+            <button class="module-tab" type="button" role="tab" aria-selected="false" data-mode="inference"><span>3</span>Inference-ready Module</button>
+          </div>
+
+          <div class="module-description" aria-live="polite">
+            <article data-panel="spatial">
+              <h3>Spatial SUM regulates client interactions within every communication round.</h3>
+              <ul>
+                <li><strong>Trim:</strong> Z-score statistics suppress extreme coordinates before vector comparison.</li>
+                <li><strong>Surgery:</strong> pairwise projection removes redundant and destructive client-coupled components.</li>
+                <li><strong>Merge:</strong> the server aggregates only refined residuals; local training and uploads remain unchanged.</li>
+              </ul>
+            </article>
+            <article data-panel="temporal" hidden>
+              <h3>Temporal SUM protects accumulated task knowledge at each task boundary.</h3>
+              <ul>
+                <li><strong>Re-anchor:</strong> every accumulated task vector is expressed from the same pretrained model.</li>
+                <li><strong>Causal surgery:</strong> the current task is projected only against previously refined task directions.</li>
+                <li><strong>Append:</strong> the new refined vector joins the task history without revisiting past data.</li>
+              </ul>
+            </article>
+            <article data-panel="inference" hidden>
+              <h3>The inference-ready module stores task identity without a full model copy.</h3>
+              <ul>
+                <li><strong>Sparsify:</strong> retain the largest-magnitude coordinates of each refined task vector.</li>
+                <li><strong>Elect-Sign:</strong> build one direction from coordinate-wise sign consensus and discard conflicts.</li>
+                <li><strong>Activate:</strong> reconstruct each task with a binary mask and scalar over the unified direction.</li>
+              </ul>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section class="section method" id="method" aria-labelledby="method-title">
-        <div class="shell">
-          <div class="section-heading reveal">
-            <div>
-              <p class="section-number">02 · The method</p>
-              <h2 id="method-title">One surgery principle, applied twice.</h2>
-            </div>
-            <p>Explore the pipeline. The figure automatically moves from client-level interference to task-level interference and compact deployment.</p>
-          </div>
+      <section class="paper-section page-width" id="results" aria-labelledby="results-title">
+        <header class="section-header">
+          <span>03</span>
+          <div><p>Experiments</p><h2 id="results-title">SUM leads across every evaluated vision setting.</h2></div>
+        </header>
+        <p class="section-intro">Final Averaged Accuracy (FAA, ↑) under the same backbone, task split, client partition, communication rounds, and data-access constraints. Each dataset is evaluated at three levels of client heterogeneity.</p>
 
-          <div class="method-explorer reveal" data-mode="spatial">
-            <div class="method-tabs" role="tablist" aria-label="SUM stages">
-              <button class="method-tab active" type="button" role="tab" aria-selected="true" data-mode="spatial">
-                <span>1</span><strong>Spatial SUM</strong><small>Surgery across clients</small>
-              </button>
-              <button class="method-tab" type="button" role="tab" aria-selected="false" data-mode="temporal">
-                <span>2</span><strong>Temporal SUM</strong><small>Causal surgery across tasks</small>
-              </button>
-              <button class="method-tab" type="button" role="tab" aria-selected="false" data-mode="inference">
-                <span>3</span><strong>Inference-ready</strong><small>Sparse shared direction</small>
-              </button>
-            </div>
-            <div class="method-canvas">
-              <img src="assets/sum-pipeline.png" alt="Full Surgery and Merge pipeline." loading="lazy" />
-            </div>
-            <div class="method-notes" aria-live="polite">
-              <article data-panel="spatial">
-                <strong>Trim, project, merge.</strong>
-                <p>Suppress extreme coordinates, remove redundant or destructive client-coupled components, then aggregate the refined residuals.</p>
-              </article>
-              <article data-panel="temporal" hidden>
-                <strong>Re-anchor, then operate causally.</strong>
-                <p>Express every accumulated task vector from the same pretrained base and project the current task only against its refined history.</p>
-              </article>
-              <article data-panel="inference" hidden>
-                <strong>Store structure, not full models.</strong>
-                <p>Elect a sparse unified direction from sign consensus, then recover each task with a lightweight mask and scalar.</p>
-              </article>
-            </div>
+        <div class="table-block">
+          <div class="table-title"><h3>Main quantitative results</h3><p>Best values are highlighted.</p></div>
+          <div class="table-scroll" tabindex="0" aria-label="Scrollable main results table">
+            <table class="results-table">
+              <thead>
+                <tr><th rowspan="2">Method</th><th colspan="3">CIFAR-100</th><th colspan="3">ImageNet-R</th><th colspan="3">ImageNet-A</th><th colspan="3">EuroSAT</th><th colspan="3">CARS-196</th><th colspan="3">CUB-200</th></tr>
+                <tr><th>.5</th><th>.1</th><th>.05</th><th>.5</th><th>.1</th><th>.05</th><th>1.0</th><th>.5</th><th>.2</th><th>1.0</th><th>.5</th><th>.2</th><th>1.0</th><th>.5</th><th>.2</th><th>1.0</th><th>.5</th><th>.2</th></tr>
+              </thead>
+              <tbody>
+                <tr class="joint-row"><th>Joint</th><td colspan="3">92.75</td><td colspan="3">84.02</td><td colspan="3">54.64</td><td colspan="3">98.42</td><td colspan="3">85.62</td><td colspan="3">86.04</td></tr>
+                <tr><th>EWC</th><td>78.46</td><td>72.42</td><td>64.51</td><td>58.93</td><td>48.15</td><td>43.68</td><td>10.86</td><td>10.07</td><td>8.89</td><td>64.12</td><td>59.30</td><td>56.52</td><td>19.55</td><td>18.02</td><td>18.29</td><td>31.46</td><td>29.60</td><td>27.89</td></tr>
+                <tr><th>LwF</th><td>62.87</td><td>55.56</td><td>47.09</td><td>54.03</td><td>41.02</td><td>46.07</td><td>8.89</td><td>8.89</td><td>7.90</td><td>31.91</td><td>21.26</td><td>31.42</td><td>20.84</td><td>22.72</td><td>31.76</td><td>25.25</td><td>21.11</td><td>18.54</td></tr>
+                <tr><th>FisherAvg</th><td>76.10</td><td>74.43</td><td>65.31</td><td>58.68</td><td>50.82</td><td>47.33</td><td>11.59</td><td>11.06</td><td>10.14</td><td>58.84</td><td>59.94</td><td>55.86</td><td>26.03</td><td>24.60</td><td>21.58</td><td>30.45</td><td>28.39</td><td>25.06</td></tr>
+                <tr><th>RegMean</th><td>59.80</td><td>45.88</td><td>39.08</td><td>61.18</td><td>57.00</td><td>55.80</td><td>8.56</td><td>6.22</td><td>4.34</td><td>48.74</td><td>51.73</td><td>45.27</td><td>21.83</td><td>20.36</td><td>15.92</td><td>35.57</td><td>32.84</td><td>32.83</td></tr>
+                <tr><th>CCVR</th><td>79.95</td><td>75.14</td><td>65.30</td><td>70.00</td><td>62.60</td><td>60.38</td><td>39.50</td><td>36.27</td><td>35.94</td><td>64.44</td><td>57.93</td><td>62.69</td><td>38.99</td><td>37.81</td><td>35.31</td><td>62.67</td><td>59.48</td><td>56.33</td></tr>
+                <tr><th>L2P</th><td>83.88</td><td>61.54</td><td>55.00</td><td>42.08</td><td>23.85</td><td>16.98</td><td>20.14</td><td>17.31</td><td>16.85</td><td>40.63</td><td>51.78</td><td>45.46</td><td>35.49</td><td>31.00</td><td>20.01</td><td>56.23</td><td>47.31</td><td>38.16</td></tr>
+                <tr><th>CODA-P</th><td>82.25</td><td>61.82</td><td>46.74</td><td>61.18</td><td>36.73</td><td>25.82</td><td>18.30</td><td>14.48</td><td>7.31</td><td>73.38</td><td>69.42</td><td>66.69</td><td>28.04</td><td>20.83</td><td>14.53</td><td>42.53</td><td>37.71</td><td>29.19</td></tr>
+                <tr><th>FedProto</th><td>75.79</td><td>70.02</td><td>60.55</td><td>58.52</td><td>47.30</td><td>52.93</td><td>9.87</td><td>9.22</td><td>10.01</td><td>58.79</td><td>62.85</td><td>64.17</td><td>26.08</td><td>24.55</td><td>22.75</td><td>30.22</td><td>28.27</td><td>26.01</td></tr>
+                <tr><th>TARGET</th><td>74.72</td><td>72.32</td><td>62.60</td><td>54.65</td><td>45.83</td><td>41.32</td><td>10.27</td><td>11.39</td><td>10.73</td><td>52.74</td><td>52.74</td><td>45.11</td><td>28.65</td><td>27.20</td><td>26.13</td><td>39.30</td><td>38.40</td><td>34.79</td></tr>
+                <tr><th>PILoRA</th><td>76.48</td><td>75.81</td><td>74.80</td><td>53.67</td><td>51.62</td><td>49.37</td><td>19.62</td><td>18.70</td><td>20.01</td><td>48.35</td><td>32.89</td><td>31.22</td><td>37.57</td><td>37.92</td><td>36.95</td><td>61.11</td><td>60.68</td><td>60.39</td></tr>
+                <tr><th>FOT</th><td>79.26</td><td>76.45</td><td>69.89</td><td>68.65</td><td>59.92</td><td>55.12</td><td>18.37</td><td>17.25</td><td>15.01</td><td>59.58</td><td>57.07</td><td>48.07</td><td>33.53</td><td>33.49</td><td>30.57</td><td>45.88</td><td>41.78</td><td>41.28</td></tr>
+                <tr><th>LoRM</th><td>86.95</td><td>81.75</td><td>82.76</td><td>72.48</td><td>63.83</td><td>66.45</td><td>37.26</td><td>36.34</td><td>33.11</td><td>84.23</td><td>77.26</td><td>81.36</td><td>54.41</td><td>51.87</td><td>48.81</td><td>64.60</td><td>63.67</td><td>60.06</td></tr>
+                <tr class="ours"><th>SUM</th><td>97.03</td><td>96.93</td><td>96.32</td><td>83.80</td><td>85.58</td><td>86.81</td><td>49.90</td><td>50.82</td><td>47.86</td><td>96.51</td><td>93.28</td><td>98.57</td><td>68.78</td><td>68.83</td><td>67.57</td><td>81.69</td><td>79.79</td><td>79.43</td></tr>
+              </tbody>
+            </table>
           </div>
+        </div>
+
+        <div class="result-figure-block">
+          <h3>Learning progression</h3>
+          <p>A shallow V-shape within tasks indicates fast adaptation; the absence of a progressive decline across tasks indicates reduced forgetting.</p>
+          <figure class="figure-frame learning"><img src="assets/learning-curve.png" alt="Learning progression plot comparing SUM with FCIL baselines." loading="lazy" /></figure>
         </div>
       </section>
 
-      <section class="section results" id="results" aria-labelledby="results-title">
-        <div class="shell">
-          <div class="section-heading reveal">
-            <div>
-              <p class="section-number">03 · The evidence</p>
-              <h2 id="results-title">Better adaptation without the usual forgetting slope.</h2>
-            </div>
-            <p>SUM leads across vision and language benchmarks, remains effective across backbones, and scales with more clients and larger models.</p>
-          </div>
+      <section class="paper-section page-width" id="ablation" aria-labelledby="ablation-title">
+        <header class="section-header compact">
+          <span>04</span>
+          <div><p>Analysis</p><h2 id="ablation-title">Every stage contributes—and SUM scales smoothly.</h2></div>
+        </header>
 
-          <div class="results-grid">
-            <figure class="result-card main-table reveal">
-              <div class="card-copy"><span>Main quantitative results</span><strong>SUM achieves the best final average accuracy across all 18 vision settings.</strong></div>
-              <img src="assets/main-results-table.png" alt="Main quantitative results on six vision-domain datasets under three non-IID settings." loading="lazy" />
-            </figure>
-            <figure class="result-card reveal">
-              <div class="card-copy"><span>Learning progression</span><strong>A shallow V-shape within tasks—and no progressive decline across tasks.</strong></div>
-              <img src="assets/learning-curve.png" alt="Learning progression plot comparing SUM with federated continual learning baselines." loading="lazy" />
-            </figure>
-            <figure class="result-card ablation-card reveal">
-              <div class="card-copy"><span>Ablation & scalability</span><strong>Both surgeries matter, and the gain remains stable with more clients and larger ViTs.</strong></div>
-              <img src="assets/ablation-scalability.png" alt="Large ablation and scalability plots for SUM." loading="lazy" />
-            </figure>
+        <div class="table-block ablation-table-block">
+          <div class="table-title"><h3>Component ablation</h3><p>CIFAR-100, β = 0.05</p></div>
+          <div class="table-scroll" tabindex="0" aria-label="Scrollable ablation table">
+            <table class="ablation-table">
+              <thead><tr><th>Module</th><th>Ablation setting</th><th>FAA ↑</th><th>Δ</th><th>Wall time</th></tr></thead>
+              <tbody>
+                <tr><th rowspan="2">Spatial SUM</th><td>w/o Z-score Trimming</td><td>85.87</td><td>−10.45</td><td>1.00×</td></tr>
+                <tr><td>w/o Spatial Surgery</td><td>78.93</td><td class="drop">−17.39</td><td>0.77×</td></tr>
+                <tr><th>Temporal SUM</th><td>w/o Temporal Surgery</td><td>87.67</td><td class="drop">−8.65</td><td>0.90×</td></tr>
+                <tr><th rowspan="3">Inference-ready</th><td>w/o Sparsification</td><td>90.23</td><td>−6.09</td><td>0.92×</td></tr>
+                <tr><td>w/o Elect-Sign</td><td>94.58</td><td>−1.74</td><td>0.93×</td></tr>
+                <tr><td>w/o Mask Modular</td><td>91.24</td><td>−5.08</td><td>1.00×</td></tr>
+                <tr class="ours"><th>SUM</th><td>Full method</td><td>96.32</td><td>—</td><td>1.00×</td></tr>
+              </tbody>
+            </table>
           </div>
+        </div>
 
-          <blockquote class="takeaway reveal">SUM turns model aggregation from a passive average into an explicit control point for continual federated learning.</blockquote>
+        <div class="result-figure-block">
+          <h3>Surgery target &amp; scalability</h3>
+          <p>Bidirectional surgery outperforms one-sided variants, while performance remains robust as the client count and ViT size increase.</p>
+          <figure class="figure-frame ablation-figure"><img src="assets/ablation-scalability.png" alt="Surgery target, client scalability, and model scalability analyses." loading="lazy" /></figure>
         </div>
       </section>
 
-      <section class="section resources" id="resources" aria-labelledby="resources-title">
-        <div class="shell resource-panel reveal">
-          <div>
-            <p class="section-number">04 · Explore</p>
-            <h2 id="resources-title">The full method, experiments, and ablations are in the paper.</h2>
-            <p>Start with Figure 2 for the complete pipeline, then follow the learning progression and component ablations.</p>
-          </div>
-          <div class="resource-actions">
-            <a class="resource-link" href="https://arxiv.org/pdf/2607.19384"><span>Paper</span><strong>PDF ↗</strong></a>
-            <a class="resource-link" href="https://github.com/KIM-JAKE/SUrgery-and-Merge/raw/main/poster/ECCV2026_SUM_poster.pptx"><span>Poster</span><strong>PPTX ↓</strong></a>
-            <button class="resource-link copy-citation" type="button" data-copy="@article{kim2026sum, title={SUM: Unified Geometric Surgery on Spatio-Temporal Adaptation Vectors for Federated Class-Incremental Learning}, author={Kim, Jaeik and Do, Jaeyoung}, journal={arXiv preprint arXiv:2607.19384}, year={2026}}"><span>Citation</span><strong>Copy BibTeX</strong></button>
-          </div>
-        </div>
+      <section class="paper-section page-narrow citation-section" id="citation" aria-labelledby="citation-title">
+        <div class="citation-heading"><h2 id="citation-title">BibTeX</h2><button class="copy-citation" type="button">Copy</button></div>
+        <pre><code id="bibtex">@article{kim2026sum,
+  title   = {SUM: Unified Geometric Surgery on Spatio-Temporal Adaptation Vectors for Federated Class-Incremental Learning},
+  author  = {Kim, Jaeik and Do, Jaeyoung},
+  journal = {arXiv preprint arXiv:2607.19384},
+  year    = {2026}
+}</code></pre>
       </section>
     </main>
 
-    <footer>
-      <div class="shell footer-inner">
-        <div class="footer-brand"><img src="assets/aidas-logo.png" alt="AIDAS Lab" /><span>Seoul National University</span></div>
-        <p>ECCV 2026 · Malmö</p>
-      </div>
-    </footer>
-
+    <footer><div class="page-width"><img src="assets/aidas-logo.png" alt="AIDAS Lab" /><span>Seoul National University · ECCV 2026</span></div></footer>
     <script src="script.js"></script>
   </body>
 </html>
