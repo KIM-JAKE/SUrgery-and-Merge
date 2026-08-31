@@ -50,12 +50,6 @@
           </div>
         </div>
 
-        <figure class="hero-figure reveal" aria-labelledby="hero-caption">
-          <div class="figure-glow"></div>
-          <img src="assets/sum-pipeline.png" alt="The SUM pipeline performs spatial surgery across client updates, temporal surgery across tasks, and builds compact inference-ready modules." />
-          <figcaption id="hero-caption">Surgery where updates meet: at server aggregation.</figcaption>
-        </figure>
-
         <div class="signal-row reveal" aria-label="Key results">
           <div><strong>18 / 18</strong><span>best vision settings</span></div>
           <div><strong>up to 22%</strong><span>gain over prior FCIL methods</span></div>
@@ -131,13 +125,17 @@
           </div>
 
           <div class="results-grid">
-            <figure class="result-card wide reveal">
+            <figure class="result-card main-table reveal">
+              <div class="card-copy"><span>Main quantitative results</span><strong>SUM achieves the best final average accuracy across all 18 vision settings.</strong></div>
+              <img src="assets/main-results-table.png" alt="Main quantitative results on six vision-domain datasets under three non-IID settings." loading="lazy" />
+            </figure>
+            <figure class="result-card reveal">
               <div class="card-copy"><span>Learning progression</span><strong>A shallow V-shape within tasks—and no progressive decline across tasks.</strong></div>
               <img src="assets/learning-curve.png" alt="Learning progression plot comparing SUM with federated continual learning baselines." loading="lazy" />
             </figure>
-            <figure class="result-card reveal">
-              <div class="card-copy"><span>Ablation</span><strong>Both spatial and temporal surgery are essential.</strong></div>
-              <img src="assets/ablation-scalability.png" alt="Ablation and scalability plots for SUM." loading="lazy" />
+            <figure class="result-card ablation-card reveal">
+              <div class="card-copy"><span>Ablation & scalability</span><strong>Both surgeries matter, and the gain remains stable with more clients and larger ViTs.</strong></div>
+              <img src="assets/ablation-scalability.png" alt="Large ablation and scalability plots for SUM." loading="lazy" />
             </figure>
           </div>
 

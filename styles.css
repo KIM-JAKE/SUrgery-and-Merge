@@ -43,12 +43,12 @@ button { font: inherit; }
 .nav-links a { text-decoration: none; }
 .nav-links a:hover { color: var(--blue); }
 
-.hero { padding: 78px 0 46px; }
+.hero { padding: 62px 0 46px; }
 .hero-copy { max-width: 1030px; margin-inline: auto; text-align: center; }
 .eyebrow, .section-number { margin: 0 0 18px; color: var(--blue); font-size: 13px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .eyebrow span { display: inline-block; margin-right: 10px; padding: 7px 11px; border-radius: 999px; color: white; background: var(--navy); letter-spacing: .08em; }
 h1, h2 { margin: 0; letter-spacing: -.035em; }
-h1 { font-size: clamp(42px, 6.1vw, 78px); line-height: 1.02; font-weight: 800; }
+h1 { font-size: clamp(36px, 4.5vw, 62px); line-height: 1.06; font-weight: 800; }
 h1 em { color: var(--blue); font-family: Newsreader, Georgia, serif; font-style: italic; font-weight: 600; }
 .authors { margin: 28px 0 6px; font-size: 19px; font-weight: 700; }
 .authors a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
@@ -62,11 +62,7 @@ h1 em { color: var(--blue); font-family: Newsreader, Georgia, serif; font-style:
 .button:hover { transform: translateY(-2px); border-color: var(--blue); }
 .text-link { border-color: transparent; color: var(--blue); }
 
-.hero-figure { position: relative; margin: 64px 0 0; padding: 26px; overflow: hidden; border: 1px solid var(--line); background: white; box-shadow: var(--shadow); }
-.hero-figure img { position: relative; z-index: 2; width: 100%; }
-.hero-figure figcaption { position: relative; z-index: 2; margin-top: 16px; color: var(--muted); font-size: 13px; text-align: right; }
-.figure-glow { position: absolute; z-index: 1; inset: -120px 28% auto; height: 260px; background: radial-gradient(circle, rgba(49,91,156,.18), transparent 68%); filter: blur(20px); }
-.signal-row { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-top: 0; background: var(--paper); }
+.signal-row { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 54px; border: 1px solid var(--line); background: var(--paper); }
 .signal-row div { display: flex; align-items: baseline; gap: 10px; padding: 22px 26px; border-right: 1px solid var(--line); }
 .signal-row div:last-child { border-right: 0; }
 .signal-row strong { color: var(--blue); font-size: 24px; }
@@ -103,9 +99,12 @@ h1 em { color: var(--blue); font-family: Newsreader, Georgia, serif; font-style:
 .method-notes strong { font-size: 20px; }
 .method-notes p { margin: 0; color: #dce5f4; font-size: 14px; line-height: 1.65; }
 
-.results-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px; }
-.result-card { margin: 0; padding: 24px; background: white; border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(25,36,64,.08); }
-.result-card img { width: 100%; margin-top: 18px; }
+.results-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+.result-card { margin: 0; padding: 30px; background: white; border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(25,36,64,.08); }
+.result-card img { width: 100%; margin-top: 24px; }
+.main-table { padding: 34px; }
+.main-table img { border-top: 1px solid var(--line); }
+.ablation-card img { padding: 10px 0 4px; }
 .card-copy { display: flex; align-items: baseline; justify-content: space-between; gap: 28px; }
 .card-copy span { flex: none; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .card-copy strong { font-size: 16px; line-height: 1.4; text-align: right; }
@@ -134,7 +133,6 @@ footer { color: white; background: #151b2c; }
   .nav-links { display: none; }
   .brand .aidas { width: 138px; }
   .hero { padding-top: 56px; }
-  .hero-figure { margin-top: 46px; padding: 12px; }
   .signal-row { grid-template-columns: 1fr; }
   .signal-row div, .signal-row div:last-child { border-right: 0; border-bottom: 1px solid var(--line); }
   .signal-row div:last-child { border-bottom: 0; }
@@ -158,4 +156,3 @@ footer { color: white; background: #151b2c; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   .reveal { opacity: 1; transform: none; }
 }
-
