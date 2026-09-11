@@ -27,4 +27,3 @@ SUM requires no additional client computation, communication, replay, or exempla
   year    = {2026}
 }
 ```
-
