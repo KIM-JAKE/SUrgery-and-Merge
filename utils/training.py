@@ -58,39 +58,67 @@ def accs_and_forgetting_matrix(accuracies: List[List[float]], forgetting: List[f
     plt.savefig(forg_path)
     return [acc_path, forg_path]
 
-def evaluate(fabric, task, model: BaseModel, dataset: BaseDataset, return_responses = False):
+def evaluate(fabric, task, model: BaseModel, dataset: BaseDataset, return_responses=False):
     correct, total = 0, 0
     task_accuracies = []
     training_status = model.training
     model.eval()
-    start_class = 0
-    labels_tensor = torch.tensor([], device = model.device)
-    responses_tensor = torch.tensor([], device = model.device)
+    labels_tensor = torch.tensor([], device=model.device)
+    responses_tensor = torch.tensor([], device=model.device)
+    task_modulators = getattr(model, "task_modulators", None)
+    uses_task_modules = callable(getattr(model, "apply_task_for_inference", None)) and isinstance(
+        task_modulators, dict
+    )
+    restore_inference_state = getattr(model, "restore_inference_state", None)
+    saved_params = model.network.get_params().detach().clone() if uses_task_modules else None
+
     if isinstance(dataset.N_CLASSES_PER_TASK, list):
-        end_class = sum(dataset.N_CLASSES_PER_TASK[: task + 1])
+        seen_end_class = sum(dataset.N_CLASSES_PER_TASK[: task + 1])
     else:
-        end_class = (task + 1) * dataset.N_CLASSES_PER_TASK
-    with torch.no_grad():
-        for t in range(task + 1):
-            task_correct, task_total = 0, 0
-            #if isinstance(dataset, SequentialOOS):
-            if dataset.IS_TEXT:
-                test_loaders = dataset.get_cur_dataloaders_oos(t)[1]
-            else:
-                test_loaders = dataset.get_cur_dataloaders(t)[1]
-            # test_loaders = dataset.get_cur_dataloaders(t)[1]
-            for test_loader in test_loaders:
-                test_loader = fabric.setup_dataloaders(test_loader)
-                for inputs, labels in test_loader:
-                    outputs = model(dataset.test_transform(inputs))[:, start_class:end_class]
-                    pred = torch.max(outputs, dim=1)[1]
-                    task_correct += (pred == labels).sum().item()
-                    task_total += labels.shape[0]
-                    correct += (pred == labels).sum().item()
-                    total += labels.shape[0]
-                    labels_tensor = torch.cat((labels_tensor, labels), 0)
-                    responses_tensor = torch.cat((responses_tensor, pred), 0)
-            task_accuracies.append(round(task_correct / task_total * 100, 2))
+        seen_end_class = (task + 1) * dataset.N_CLASSES_PER_TASK
+
+    try:
+        with torch.no_grad():
+            for t in range(task + 1):
+                if uses_task_modules and t in task_modulators:
+                    if callable(restore_inference_state):
+                        restore_inference_state()
+                    else:
+                        model.network.set_params(saved_params)
+                    model.apply_task_for_inference(t)
+                    if isinstance(dataset.N_CLASSES_PER_TASK, list):
+                        start_class = sum(dataset.N_CLASSES_PER_TASK[:t])
+                        end_class = start_class + dataset.N_CLASSES_PER_TASK[t]
+                    else:
+                        start_class = t * dataset.N_CLASSES_PER_TASK
+                        end_class = start_class + dataset.N_CLASSES_PER_TASK
+                else:
+                    start_class, end_class = 0, seen_end_class
+
+                task_correct, task_total = 0, 0
+                test_loaders = (
+                    dataset.get_cur_dataloaders_oos(t)[1]
+                    if dataset.IS_TEXT
+                    else dataset.get_cur_dataloaders(t)[1]
+                )
+                for test_loader in test_loaders:
+                    test_loader = fabric.setup_dataloaders(test_loader)
+                    for inputs, labels in test_loader:
+                        logits = model._get_logits(model(dataset.test_transform(inputs)))
+                        outputs = logits[:, start_class:end_class]
+                        pred = torch.max(outputs, dim=1)[1] + start_class
+                        task_correct += (pred == labels).sum().item()
+                        task_total += labels.shape[0]
+                        correct += (pred == labels).sum().item()
+                        total += labels.shape[0]
+                        labels_tensor = torch.cat((labels_tensor, labels), 0)
+                        responses_tensor = torch.cat((responses_tensor, pred), 0)
+                task_accuracies.append(round(task_correct / max(task_total, 1) * 100, 2))
+    finally:
+        if callable(restore_inference_state):
+            restore_inference_state()
+        elif saved_params is not None:
+            model.network.set_params(saved_params)
 
     model.train(training_status)
     print(
@@ -351,6 +379,8 @@ def train(
             model.to("cpu")
             torch.cuda.empty_cache()
         server_model.end_task_server(client_info=client_info)
+        if not args["debug_mode"] and hasattr(server_model, "save_inference_modules"):
+            server_model.save_inference_modules(output_folder)
         server_model.to(model.device)
         torch.cuda.empty_cache()
         accuracy = evaluate(fabric, task, server_model, dataset)

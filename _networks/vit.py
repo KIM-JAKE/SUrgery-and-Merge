@@ -56,3 +56,36 @@ class VisionTransformer(BaseNetwork):
             out = self.model.forward_head(feats)
             return pre, out
         return self.model(x)
+
+
+@register_network("vit_small")
+class VisionTransformerSmall(VisionTransformer):
+    def __init__(
+        self,
+        model_name: str = "vit_small_patch16_224.augreg_in21k",
+        num_classes: int = 100,
+        pretrained: bool = True,
+    ):
+        super().__init__(model_name=model_name, num_classes=num_classes, pretrained=pretrained)
+
+
+@register_network("vit_large")
+class VisionTransformerLarge(VisionTransformer):
+    def __init__(
+        self,
+        model_name: str = "vit_large_patch16_224.augreg_in21k",
+        num_classes: int = 100,
+        pretrained: bool = True,
+    ):
+        super().__init__(model_name=model_name, num_classes=num_classes, pretrained=pretrained)
+
+
+@register_network("vit_huge")
+class VisionTransformerHuge(VisionTransformer):
+    def __init__(
+        self,
+        model_name: str = "vit_huge_patch14_224.augreg_in21k",
+        num_classes: int = 100,
+        pretrained: bool = True,
+    ):
+        super().__init__(model_name=model_name, num_classes=num_classes, pretrained=pretrained)

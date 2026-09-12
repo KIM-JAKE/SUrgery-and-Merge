@@ -4,7 +4,6 @@ import requests
 import zipfile
 import io
 from torch.utils.data import Dataset
-import google_drive_downloader as gdd
 import pandas as pd
 import json
 from PIL import Image
@@ -40,6 +39,13 @@ class MyEuroSAT(Dataset):
         self.transform = transform
 
         if not os.path.exists(self.root + "/EuroSAT_RGB") and download:
+            try:
+                import google_drive_downloader as gdd
+            except ImportError as exc:
+                raise ImportError(
+                    "EuroSAT automatic download requires google-drive-downloader. "
+                    "Install it or place the dataset under data/EuroSAT_RGB."
+                ) from exc
             print("Downloading EuroSAT...", file=sys.stderr)
             # Downlaod zip from https://zenodo.org/records/7711810/files/EuroSAT_RGB.zip?download=1
             # and extract to ../data/EuroSAT_RGB

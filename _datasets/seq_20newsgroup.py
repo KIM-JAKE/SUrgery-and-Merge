@@ -4,7 +4,7 @@ import requests
 from torch.utils.data import Dataset
 import pandas as pd
 import json
-from transformers import T5Tokenizer, AutoTokenizer
+from transformers import AutoTokenizer, PreTrainedTokenizerBase
 import numpy as np
 
 from _datasets import register_dataset
@@ -15,24 +15,38 @@ from sklearn.datasets import fetch_20newsgroups
 
 
 class MyNewsGroup(Dataset):
-    def __init__(self, root: str, train: bool = True, tokenizer: T5Tokenizer = None, download: bool = True) -> None:
+    def __init__(
+        self,
+        root: str,
+        train: bool = True,
+        tokenizer: PreTrainedTokenizerBase = None,
+        max_length: int = 512,
+        download: bool = True,
+    ) -> None:
         self.root = root
         self.train = train
         self.tokenizer = tokenizer
+        self.max_length = max_length
 
-        #if not os.path.exists(self.root + "/20NewsGroup") and download:
-        #    print("Downloading 20NewsGroup...", file=sys.stderr)
-        #    data = fetch_20newsgroups(subset="train" if train else "test", data_home=self.root + "/20NewsGroup", remove=('headers', 'footers', 'quotes'))
-        #    print("Done", file=sys.stderr)
+        if not os.path.exists(self.root + "/20NewsGroup") and download:
+           print("Downloading 20NewsGroup...", file=sys.stderr)
+           data = fetch_20newsgroups(subset="train" if train else "test", data_home=self.root + "/20NewsGroup", remove=('headers', 'footers', 'quotes'))
+           print("Done", file=sys.stderr)
 
         data = fetch_20newsgroups(subset="train" if train else "test", data_home=self.root + "/20NewsGroup", remove=('headers', 'footers', 'quotes'))
-        texts = data['data']  # converte i dati in una lista di stringhe da passare al tokenizer
+        texts = data['data']
         labels = data['target']
         label_mapping = {
             label: idx for idx, label in enumerate(sorted(set(labels)))
-        }  # converte le label testuali in label numeriche necessarie per la testa di classificazione di T5
+        }
 
-        self.data = self.tokenizer(texts, padding=True, truncation=True, return_tensors="pt")
+        self.data = self.tokenizer(
+            texts,
+            padding=True,
+            truncation=True,
+            max_length=self.max_length,
+            return_tensors="pt",
+        )
         self.targets = np.array([label_mapping[label] for label in labels], dtype=np.int64)
 
     def __len__(self):
@@ -53,28 +67,30 @@ class Sequential20NewsGroup(BaseDataset):
     N_TASKS = 10
     IS_TEXT = True
 
-    # tokenizer = AutoTokenizer.from_pretrained("textattack/t5-small-imdb")
-    tokenizer = AutoTokenizer.from_pretrained("t5-small")
-
     INPUT_SHAPE = 512
 
     def __init__(
         self,
         num_clients: int,
         batch_size: int,
-        train_transform = None, #I put them anyway to avoid possible errors, but they won't be used
+        train_transform = None,
         test_transform = None,
         partition_mode: str = "distribution",
         distribution_alpha: float = 0.5,
         class_quantity: int = 1,
+        tokenizer_name: str = "t5-small",
+        max_length: int = 512,
     ):
         super().__init__(num_clients, batch_size, partition_mode, distribution_alpha, class_quantity)
+        self.tokenizer = AutoTokenizer.from_pretrained(tokenizer_name)
+        self.max_length = max_length
 
         for split in ["train", "test"]:
             dataset = MyNewsGroup(
                 DATASET_PATH,
                 train=True if split == "train" else False,
-                tokenizer=getattr(self, "tokenizer"),
+                tokenizer=self.tokenizer,
+                max_length=self.max_length,
                 download=True,
             )
             setattr(self, f"{split}_dataset", dataset)

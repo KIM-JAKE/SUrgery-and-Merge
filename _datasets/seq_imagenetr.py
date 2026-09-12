@@ -7,7 +7,6 @@ import torchvision.transforms as transforms
 from torchvision.transforms.functional import InterpolationMode
 import urllib.request
 import tarfile
-import google_drive_downloader as gdd
 import yaml
 
 from _datasets import register_dataset

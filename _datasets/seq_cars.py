@@ -8,11 +8,6 @@ from tqdm import tqdm
 from torch.utils.data import Dataset
 from torchvision.transforms.functional import InterpolationMode
 
-try:
-    import deeplake
-except ImportError:
-    raise NotImplementedError("Deeplake not installed. Please install with `pip install \"deeplake<4\"` to use this dataset.")
-
 from _datasets import register_dataset
 from _datasets._utils import BaseDataset
 from utils.global_consts import DATASET_PATH
@@ -40,6 +35,13 @@ def load_and_preprocess_cars196(train_str="train") -> Tuple[torch.Tensor, torch.
     Returns:
         Tuple[torch.Tensor, torch.Tensor]
     """
+    try:
+        import deeplake
+    except ImportError as exc:
+        raise ImportError(
+            'Cars-196 requires Deeplake. Install it with `pip install "deeplake<4"`.'
+        ) from exc
+
     assert train_str in ["train", "test"], "train_str must be 'train' or 'test'"
     ds = deeplake.load(f"hub://activeloop/stanford-cars-{train_str}")
     loader = ds.pytorch()

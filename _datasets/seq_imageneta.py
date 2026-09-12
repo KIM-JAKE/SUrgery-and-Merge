@@ -5,9 +5,6 @@ from PIL import Image
 import numpy as np
 from torchvision import datasets
 import torchvision.transforms as transforms
-import google_drive_downloader as gdd
-
-
 from _datasets import register_dataset
 from _datasets._utils import BaseDataset
 from utils.global_consts import DATASET_PATH

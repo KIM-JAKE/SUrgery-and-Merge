@@ -3,7 +3,7 @@ from typing import Tuple
 import numpy as np
 import setproctitle
 from argparse import ArgumentParser
-from inspect import signature
+from inspect import Parameter, signature
 import os
 import getpass
 import lightning as L
@@ -43,21 +43,29 @@ def get_artifacts(args: dict, fabric) -> Tuple[BaseModel, Dataset]:
         args["num_classes"] = DatasetClass.N_CLASSES_PER_TASK * DatasetClass.N_TASKS
     args["num_tasks"] = DatasetClass.N_TASKS
 
-    network_signature = list(signature(NetworkClass.__init__).parameters.keys())[1:]
-    dataset_signature = list(signature(DatasetClass.__init__).parameters.keys())[1:]
-    model_signature = list(signature(ModelClass.__init__).parameters.keys())[3:]
-    # TODO Questo è un po' pericoloso, dobbiamo ricordarci sempre di mettere i primi 3 argomenti fissi e dopo i nostri argomenti, che ci sta eh
+    def extract_kwargs(cls, skip: int) -> dict:
+        parameters = list(signature(cls.__init__).parameters.items())[skip:]
+        return {
+            name: args[name]
+            for name, parameter in parameters
+            if parameter.kind not in (Parameter.VAR_POSITIONAL, Parameter.VAR_KEYWORD)
+            and name in args
+        }
 
-    dataset = DatasetClass(**{key: args[key] for key in dataset_signature})
-    network = NetworkClass(**{key: args[key] for key in network_signature})
+    dataset_kwargs = extract_kwargs(DatasetClass, 1)
+    network_kwargs = extract_kwargs(NetworkClass, 1)
+    model_kwargs = extract_kwargs(ModelClass, 3)
 
-    server_model = ModelClass(fabric, network, **{key: args[key] for key in model_signature})
+    dataset = DatasetClass(**dataset_kwargs)
+    network = NetworkClass(**network_kwargs)
+
+    server_model = ModelClass(fabric, network, **model_kwargs)
 
     client_models = []
     active_clients = int(round(args["num_clients"] * args["participation_rate"]))
     for _ in range(active_clients):
-        net = NetworkClass(**{key: args[key] for key in network_signature})
-        client_models.append(ModelClass(fabric, net, **{key: args[key] for key in model_signature}).to("cpu"))
+        net = NetworkClass(**network_kwargs)
+        client_models.append(ModelClass(fabric, net, **model_kwargs).to("cpu"))
 
     return server_model, client_models, dataset
 

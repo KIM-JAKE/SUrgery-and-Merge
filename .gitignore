@@ -9,6 +9,10 @@ checkpoints/
 *.pkl
 *.sh
 *.txt
+!requirements.txt
+!requirements-dev.txt
+!scripts/
+!scripts/*.sh
 json/
 out/
 err/

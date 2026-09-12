@@ -1,9 +1,27 @@
 import os
-from typing import List
+from typing import Any, List
 import numpy as np
 import torch
 from torch import nn
 from torch.utils.data import DataLoader
+
+
+def extract_logits(model_output: Any) -> torch.Tensor:
+    """Return a logits tensor from tensor and Hugging Face style outputs."""
+    if isinstance(model_output, torch.Tensor):
+        return model_output
+    if hasattr(model_output, "logits") and isinstance(model_output.logits, torch.Tensor):
+        return model_output.logits
+    if isinstance(model_output, dict):
+        for key in ("logits", "preds", "predictions", "output", "scores"):
+            value = model_output.get(key)
+            if isinstance(value, torch.Tensor):
+                return value
+    if isinstance(model_output, (list, tuple)):
+        for value in model_output:
+            if isinstance(value, torch.Tensor):
+                return value
+    raise TypeError(f"Unable to extract logits from {type(model_output)!r}")
 
 
 class BaseModel(nn.Module):
@@ -57,6 +75,9 @@ class BaseModel(nn.Module):
 
     def forward(self, x):
         return self.network(x)
+
+    def _get_logits(self, model_output):
+        return extract_logits(model_output)
 
     def observe(self, inputs: torch.Tensor, update: bool = True) -> float:
         pass
