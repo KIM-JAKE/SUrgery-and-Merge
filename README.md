@@ -5,9 +5,9 @@ Official implementation of **“SUM: Unified Geometric Surgery on Spatio-Tempora
 **Jaeik Kim · Jaeyoung Do**  
 IPAI & ECE, Seoul National University · AIDAS Lab
 
-[Project page](https://kim-jake.github.io/SUrgery-and-Merge/) · [Paper](https://arxiv.org/abs/2607.19384) · [Poster PDF](poster/ECCV2026_SUM_poster.pdf) · [Poster source (PPTX)](poster/ECCV2026_SUM_poster.pptx)
+[Project page](https://kim-jake.github.io/SUrgery-and-Merge/) · [Paper](https://arxiv.org/abs/2607.19384)
 
-[![SUM ECCV 2026 poster](poster/ECCV2026_SUM_poster_preview.png)](poster/ECCV2026_SUM_poster.pdf)
+![SUM ECCV 2026 poster](poster/ECCV2026_SUM_poster_preview.png)
 
 ## Overview
 
