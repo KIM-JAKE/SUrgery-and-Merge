@@ -464,12 +464,6 @@ class SumLoRABase(LoRM):
                     for client, weight in zip(client_info, weights_cpu)
                 ]).sum(0)
 
-        # for key in head_state.keys():
-        #     head_state[key] = torch.stack([
-        #                 client["state_dict"][key] * weight
-        #                 for client, weight in zip(client_info, weights_cpu)
-        #             ]).sum(0)
-
         self.network.load_state_dict(head_state)
         self._sync_head_from_network()
         self.set_optimization()
@@ -598,12 +592,6 @@ class SumLoRABase(LoRM):
     def end_task_server(self, client_info: List[dict] = None):
         current_flat = self._flatten_current_params().cpu()
         tau_total = current_flat - self.pretrained_params
-
-        # if self.global_task_vectors:
-        #     prev_sum = torch.stack(self.global_task_vectors, 0).sum(0)
-        # else:
-        #     prev_sum = torch.zeros_like(tau_total)
-        # tau_i = tau_total - prev_sum
 
         tau_i = tau_total
         self.global_task_vectors.append(tau_i.clone())
