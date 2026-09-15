@@ -68,7 +68,7 @@ Supported paper-relevant backbones include `vit`, `vit_small`, `vit_large`, `vit
 | `tvs_projection_mode` | `both` | Suppress positive and negative directional interactions |
 | `round_lr_gamma` | `0.4` | Per-round learning-rate decay |
 | `emr_granularity` | `global` | Inference-module mask granularity |
-| `use_head_regmean` | `True` | Use the FedTVS3 RegMean-style head merger |
+| `use_head_regmean` | `True` | Use the RegMean-style classifier-head merger |
 
 Dataset-specific hyperparameters reported in the paper can be supplied as CLI overrides. For example:
 
@@ -97,9 +97,9 @@ When output saving is enabled, the accumulated inference state is written to:
 - `sum_inference_modules.pt` for full-parameter SUM.
 - `sum_lora_inference_modules.pt` for SUM-LoRA.
 
-## Implementation scope
+## Implementation details
 
-The public `sum` implementation is a cleaned and renamed refactor of the final internal `fedtvs3` implementation. It preserves FedTVS3's sequential spatial projection, reference-only Z-score trimming, temporal basis construction, Elect-Sign rule, and RegMean-style classifier-head merge. Experiment-only analysis code, logs, machine-specific paths, fixed GPU assignments, and SLURM-specific launch settings are excluded.
+SUM uses sequential spatial projection with reference-based Z-score trimming, online temporal basis construction, the Elect-Sign rule, and RegMean-style classifier-head merging.
 
 ## Tests
 

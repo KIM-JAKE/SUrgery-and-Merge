@@ -22,7 +22,7 @@ class _TinyNetwork(BaseNetwork):
         return self.classifier(self.backbone(inputs))
 
 
-def test_spatial_surgery_preserves_fedtvs3_sequential_projection():
+def test_spatial_surgery_uses_sequential_projection():
     vectors = torch.tensor([[1.0, 1.0, 0.0], [1.0, 0.0, 1.0]])
 
     actual = calculate_TVS_vectors(
@@ -51,7 +51,7 @@ def test_elect_unified_uses_majority_sign_and_largest_aligned_magnitude():
     torch.testing.assert_close(actual, torch.tensor([3.0, -2.0, 2.0]))
 
 
-def test_global_task_activation_matches_fedtvs3_mask_and_scale():
+def test_global_task_activation_builds_expected_mask_and_scale():
     model = object.__new__(SUM)
     task_vector = torch.tensor([2.0, -1.0, 3.0, -4.0])
     unified = torch.tensor([1.0, 2.0, -5.0, -2.0])
